@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Under the hood: watch code become a running chip</title>
+    <meta name="description" content="Type a small program and watch it become RISC-V machine code and run through a five-stage processor." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M8 8h16v16H8zM12 2v6M20 2v6M12 24v6M20 24v6M2 12h6M2 20h6M24 12h6M24 20h6' fill='none' stroke='%23303a9e' stroke-width='3'/></svg>" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Under the hood</h1>
+        <a href="https://github.com/BontoJamesRod/under-the-hood">Code</a>
+        <p>Your program becomes machine code, then runs through a RISC-V processor one clock tick at a time.</p>
+      </header>
+      <div class="bar">
+        <button id="run" class="primary">Run</button>
+        <button id="step">One tick</button>
+        <button id="finish">Skip to the end</button>
+        <button id="reset">Start again</button>
+        <label class="speed">Speed <input type="range" id="speed" min="0" max="100" value="35" /></label>
+        <label class="check"><input type="checkbox" id="shortcuts" checked /> Forwarding shortcuts</label>
+      </div>
+      <section class="line" id="stages" aria-label="The five stages of the processor"></section>
+      <p id="note" role="status"></p>
+      <section class="columns">
+        <div class="panel">
+          <h2><label for="code">Your program</label> <select id="example" aria-label="Load an example"></select></h2>
+          <div class="editor"><pre id="under" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
+          <p id="mistake" role="alert"></p>
+        </div>
+        <div class="panel">
+          <h2>Machine code <span id="size"></span></h2>
+          <div class="listing" id="listing" tabindex="0" aria-label="Machine code"></div>
+        </div>
+        <div class="panel">
+          <h2>Printed</h2>
+          <output id="output"></output>
+          <h2>Registers in use</h2>
+          <div id="registers"></div>
+          <h2>Memory in use</h2>
+          <div id="memory"></div>
+        </div>
+      </section>
+      <section class="panel wide">
+        <h2>Who was where, tick by tick</h2>
+        <p id="counts"></p>
+        <div class="scroll"><table id="stairs"></table></div>
+      </section>
+      <section class="words">
+        <h2>What you are seeing</h2>
+        <p>The processor works like an assembly line. It starts a new instruction every tick, before the last one has finished. That is why the chart looks like a staircase.</p>
+        <p>Sometimes an instruction needs a number the one ahead hasn't saved yet. Forwarding shortcuts hand it over early. Turn them off and watch the gaps appear. After a jump, the two instructions already fetched were a wrong guess, so they are thrown away.</p>
+        <h2>The language</h2>
+        <p><code>let x = 1</code>, <code>x = x + 1</code>, <code>if</code>, <code>else</code>, <code>while</code>, <code>print(x)</code>, <code>fn add(a, b) { return a + b }</code> and lists, made with <code>list(10)</code>. Everything is a whole number.</p>
+      </section>
+    </main>
+  </body>
+</html>
